@@ -1,0 +1,39 @@
+name: Compilar APK Android (GlucoPredict)
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'URL pública del backend con IA'
+        required: false
+        default: ''
+  push:
+    branches: [main, master]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - env:
+          VITE_API_BASE_URL: ${{ github.event.inputs.api_base_url }}
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+          npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GlucoPredict-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
