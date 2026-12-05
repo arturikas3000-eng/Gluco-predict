@@ -1,0 +1,6 @@
+{
+  "name": "GlucoPredict",
+  "description": "Plataforma clínica de telemetría para diabetes tipo 1 compatible con FreeStyle Libre 1, 2 y 3 con predicción de curvas, rangos e insulina con IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

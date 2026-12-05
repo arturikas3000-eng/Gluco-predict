@@ -1,0 +1,16 @@
+{
+  "appId": "com.glucopredict.dt1",
+  "appName": "GlucoPredict",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#050708",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#050708",
+      "launchAutoHide": true
+    }
+  }
+}
